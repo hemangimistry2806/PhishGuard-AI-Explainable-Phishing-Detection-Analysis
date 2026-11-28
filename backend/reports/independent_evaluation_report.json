@@ -1,0 +1,40 @@
+{
+  "timestamp": "2026-11-28T04:22:06Z",
+  "status": "awaiting_external_snapshots",
+  "can_support_generalization_claim": false,
+  "missing_data_reason": "No verified external labelled snapshots were available locally; manifest is empty and no URLs were fabricated.",
+  "evaluation_mode": "offline_url_only_page_features_zeroed",
+  "class_mapping": {
+    "0": "Phishing",
+    "1": "Legitimate"
+  },
+  "leakage_disclosures": [
+    {
+      "feature": "TLDLegitimateProb",
+      "status": "dataset_derived_feature",
+      "detail": "_TLD_LEGIT_PROB in backend/services/url_feature_extractor.py was derived from the full PhiUSIIL dataset label distribution. This introduces dataset-prior leakage into PhiUSIIL splits; independent external benchmarks mitigate this only for unseen domains, and future training should fit TLD probabilities strictly inside training folds or use an unsupervised external prior."
+    }
+  ],
+  "phiusiil_overlap_verification": {
+    "verified_against_phiusiil": true,
+    "benchmark_a_url_overlap": 0,
+    "benchmark_a_domain_overlap": 0
+  },
+  "benchmarks": {
+    "A_unseen_domain_benchmark": {
+      "sample_count": 0,
+      "status": "no_samples",
+      "per_slice": {}
+    },
+    "B_known_legitimate_domain_diagnostic": {
+      "sample_count": 0,
+      "status": "no_samples",
+      "per_slice": {}
+    },
+    "C_url_only_stress_test": {
+      "sample_count": 0,
+      "status": "no_samples",
+      "per_slice": {}
+    }
+  }
+}
